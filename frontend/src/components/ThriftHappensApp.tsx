@@ -1,21 +1,58 @@
-import { useState } from "react";
+import { useState, useEffect, type ChangeEvent, type SubmitEvent } from "react";
 import axios from "axios";
-// data
-import { products, type ClothingProduct } from "../data/data";
-// components + types
+// data types
+import type { ClothingProduct } from "../data/data";
+import type { CartItem } from "../types/CartItem";
+// components
 import ClothingItemsContainer from "./ClothingItemsContainer";
 import CheckoutContainer from "./CheckoutContainer";
 import NavBar from "./NavBar";
-import type { CartItem } from "../types/CartItem";
+import FormComponent from "./FormComponent";
 
-interface ThriftHappensAppProps {
-  products: ClothingProduct[];
+export interface FormComponentProps {
+  clothesArticle: ClothingProduct;
+  handleOnSubmit: (e: SubmitEvent<HTMLFormElement>) => void;
+  handleOnChange: (e: ChangeEvent<HTMLInputElement>) => void;
 }
 
 export default function ThriftHappensApp() {
-  const [products, setProducts] = useState<ClothingProduct[]>([]);
-  const [inventory, setInventory] = useState<ClothingProduct[]>(products);
+  const [inventory, setInventory] = useState<ClothingProduct[]>([]);
   const [cart, setCart] = useState<CartItem[]>([]);
+  const [clothesArticle, setClothesArticle] = useState<ClothingProduct>({
+    id: 0,
+    name: "",
+    image: "",
+    fit: "men",
+    category: "hoodie",
+    size: "M",
+    color: "",
+    description: "",
+    price: 0,
+    quantity: 0,
+    itemQuantity: 0,
+  });
+
+  //method to pull store data from MongoDB, which takes data from previous data.json file
+  async function getProductsFromDB() {
+    try {
+      const { data } = await axios.get("http://localhost:3000/data");
+      setInventory(data);
+    } catch (error) {
+      console.log(error);
+    }
+  }
+
+  useEffect(() => {
+    async function getProductsFromDB() {
+      try {
+        const { data } = await axios.get("http://localhost:3000/data");
+        setInventory(data);
+      } catch (error) {
+        console.log(error);
+      }
+    }
+    getProductsFromDB();
+  }, []);
 
   function handleChangeQuantity(productID: number, amount: number) {
     setInventory((prevInventory) =>
@@ -28,15 +65,6 @@ export default function ThriftHappensApp() {
           : product;
       }),
     );
-  }
-
-  async function getProductsFromDB() {
-    try {
-      const { data } = await axios.get("http://localhost:3000/data");
-      setProducts(data);
-    } catch (error) {
-      console.log(error);
-    }
   }
 
   function handleAddToCart(cartItem: CartItem) {
@@ -102,6 +130,23 @@ export default function ThriftHappensApp() {
     setCart([]);
   }
 
+  function handleOnChange(
+    e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>,
+  ) {
+    const { name, value } = e.target;
+    const numericFields = ["id", "price", "quantity", "itemQuantity"];
+
+    setClothesArticle((prevArticle) => ({
+      ...prevArticle,
+      [name]: numericFields.includes(name) ? Number(value) : value,
+    }));
+  }
+
+  function handleOnSubmit(e: SubmitEvent<HTMLFormElement>) {
+    e.preventDefault();
+    return;
+  }
+
   return (
     <div className="ThriftHappens">
       <header>
@@ -117,6 +162,11 @@ export default function ThriftHappensApp() {
           cart={cart}
           handleRemoveFromCart={handleRemoveFromCart}
           handleEmptyCheckout={handleEmptyCheckout}
+        />
+        <FormComponent
+          clothesArticle={clothesArticle}
+          handleOnSubmit={handleOnSubmit}
+          handleOnChange={handleOnChange}
         />
       </main>
     </div>

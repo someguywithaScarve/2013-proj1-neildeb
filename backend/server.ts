@@ -3,17 +3,16 @@ import express, { type Express } from "express";
 import mongoose from "mongoose";
 import cors from "cors";
 import "dotenv/config";
+//model data
 import ClothesItem from "./models/clothesItem";
-
 //constants
 const server: Express = express();
 const port: number = 3000;
 const { MONGO_URI } = process.env;
-
 //middleware
 server.use(express.urlencoded({ extended: true }));
 server.use(express.json());
-server.use(cors());
+server.use(cors({ origin: "https://localhost:5173" }));
 
 //initiate connection
 if (!MONGO_URI) {
@@ -29,16 +28,66 @@ mongoose
   .catch((error) => console.log(error));
 
 //db routes
+//confirmation server is up
 server.get("/", (req, res) => {
   res.send("Server is live");
 });
-//GET data api
-server.get("/data", async (request, response) => {
+//GET data api (show clothes)
+server.get("/data", async (req, res) => {
   try {
     const data = await ClothesItem.find();
-    response.status(200).send(data);
+    res.status(200).send(data);
   } catch (error) {
     console.log(error);
-    response.status(500).send(error);
+    res.status(500).send(error);
+  }
+});
+//POST data api (new clothes)
+server.post("/data", async (req, res) => {
+  try {
+    const highestProduct = await ClothesItem.findOne().sort({ id: -1 });
+    const nextId = highestProduct ? highestProduct.id + 1 : 0;
+    const clothingItem = await ClothesItem.create({
+      ...req.body,
+      id: nextId,
+      itemQuantity: 0,
+    });
+
+    res.status(201).json({ message: "Product created!", clothingItem });
+  } catch (error) {
+    console.log(error);
+    res.status(400).json({ message: "Invalid data" });
+  }
+});
+//PATCH data api (alter existing clothes)
+server.patch("/data/:id", async (req, res) => {
+  try {
+    const id = Number(req.params.id);
+    const updatedItem = await ClothesItem.findOneAndUpdate(
+      { id: id },
+      req.body,
+      { new: true },
+    );
+    if (!updatedItem)
+      return res.status(404).json({ message: "Product not found" });
+    res.status(201).json({ message: "Product updated!", updatedItem });
+  } catch (error) {
+    console.log(error);
+    res.status(500).json({ message: "Product failed to update" });
+  }
+});
+//DELETE data api (remove clothing item)
+server.delete("/data/:id", async (req, res) => {
+  try {
+    const id = Number(req.params.id);
+    const deletedItem = await ClothesItem.findOneAndDelete({
+      id: id,
+    });
+    if (!deletedItem)
+      return res.status(404).json({ message: "Product not found" });
+    res.status(200).json({ message: `Product with ID ${id} deleted!` });
+  } catch (error) {
+    console.log(error);
+    res.status(500).json({ message: "Product failed to be removed" });
   }
 });
