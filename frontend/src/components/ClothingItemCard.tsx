@@ -35,15 +35,23 @@ export default function ClothingItemCard({
       ) : (
         <>
           <div>
-            <button onClick={() => handleChangeQuantity(product.id, -1)}>
-              {" - "}
+            <button
+              type="button"
+              onClick={() => handleChangeQuantity(product.id, -1)}
+            >
+              -
             </button>
             <span>{product.itemQuantity}</span>
-            <button onClick={() => handleChangeQuantity(product.id, 1)}>
-              {" + "}
+            <button
+              type="button"
+              onClick={() => handleChangeQuantity(product.id, 1)}
+            >
+              +
             </button>
           </div>
+
           <button
+            type="button"
             onClick={() =>
               handleAddToCart({
                 product,
@@ -51,15 +59,19 @@ export default function ClothingItemCard({
               })
             }
           >
-            {" "}
             Add To Checkout
           </button>
-          <div>
-            <button onClick={() => handleOnEdit(product.id)}>Edit</button>
-            <button onClick={() => handleOnDelete(product.id)}>Delete</button>
-          </div>
         </>
       )}
+
+      <div>
+        <button type="button" onClick={() => handleOnEdit(product.id)}>
+          Edit
+        </button>
+        <button type="button" onClick={() => handleOnDelete(product.id)}>
+          Delete
+        </button>
+      </div>
     </div>
   );
 }

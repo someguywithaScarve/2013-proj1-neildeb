@@ -1,14 +1,10 @@
 import mongoose from "mongoose";
-import type {
-  Fit,
-  ClothingCategory,
-  ClothingSize,
-} from "../../frontend/src/data/data";
 
 const clothesItemSchema = new mongoose.Schema({
   id: {
     type: Number,
     required: true,
+    unique: true,
   },
   name: {
     type: String,
@@ -44,14 +40,18 @@ const clothesItemSchema = new mongoose.Schema({
   price: {
     type: Number,
     required: true,
+    min: 0.0,
   },
   quantity: {
     type: Number,
     required: true,
+    min: 0,
   },
   itemQuantity: {
     type: Number,
     required: true,
+    min: 0,
+    default: 0,
   },
 });
 //exporting the model to be used in other parts of the application

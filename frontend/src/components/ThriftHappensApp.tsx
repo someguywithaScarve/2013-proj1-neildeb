@@ -163,10 +163,12 @@ export default function ThriftHappensApp() {
     //condition if the newest article has the id 0, using POST route to create new article (data entry)
     try {
       if (clothesArticle.id !== -1) {
-        await axios.patch(
-          `http://localhost:3000/data/${clothesArticle.id}`,
-          clothesArticle,
-        );
+        await axios
+          .patch(
+            `http://localhost:3000/data/${clothesArticle.id}`,
+            clothesArticle,
+          )
+          .then((response) => setResponseMessage(response.data.message));
       } else {
         await axios
           .post("http://localhost:3000/data", clothesArticle)
@@ -194,6 +196,11 @@ export default function ThriftHappensApp() {
   }
 
   async function handleOnDelete(id: number) {
+    const productIsInCart = cart.some((cartItem) => cartItem.product.id === id);
+    if (productIsInCart) {
+      setResponseMessage(`Product exists in your cart. Remove before deleting`);
+      return;
+    }
     try {
       await axios
         .delete(`http://localhost:3000/data/${id}`)
@@ -201,15 +208,23 @@ export default function ThriftHappensApp() {
         .then(() => getProductsFromDB());
     } catch (error) {
       console.log(error);
+      setResponseMessage("Product cannot be deleted");
     }
   }
 
   function handleOnEdit(id: number) {
+    const productIsInCart = cart.some((cartItem) => cartItem.product.id === id);
+    if (productIsInCart) {
+      setResponseMessage(`Product exists in your cart. Remove before editing`);
+      return;
+    }
     const productToEdit = inventory.find((product) => product.id === id);
-    if (!productToEdit)
-      throw new Error(`Product with ID ${id} cannot be found`);
-
+    if (!productToEdit) {
+      setResponseMessage(`Product with ID ${id} cannot be found`);
+      return;
+    }
     setClothesArticle({ ...productToEdit });
+    setResponseMessage("");
   }
 
   //troubleshooting method to check if inventory is being read

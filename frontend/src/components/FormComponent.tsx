@@ -19,7 +19,8 @@ export default function FormComponent({
   handleOnChange,
 }: FormComponentProps) {
   return (
-    <div>
+    <div className="FormContainer">
+      <h2>{clothesArticle.id === -1 ? "Add new item" : "Edit item"}</h2>
       <form action="" onSubmit={handleOnSubmit}>
         <label htmlFor="name">Name: </label>
         <input
@@ -28,15 +29,17 @@ export default function FormComponent({
           id="name"
           value={clothesArticle.name}
           onChange={handleOnChange}
+          required
         />
         <br />
-        <label htmlFor="name"> Image: </label>
+        <label htmlFor="image"> Image: </label>
         <input
           type="text"
           name="image"
           id="image"
           value={clothesArticle.image}
           onChange={handleOnChange}
+          required
         />
         <br />
         <label htmlFor="category">Fit + Category: </label>
@@ -72,6 +75,8 @@ export default function FormComponent({
           id="color"
           value={clothesArticle.color}
           onChange={handleOnChange}
+          placeholder="Enter color"
+          required
         />
         <br />
         <label htmlFor="description">Description: </label>
@@ -81,6 +86,7 @@ export default function FormComponent({
           value={clothesArticle.description}
           onChange={handleOnChange}
           placeholder="Enter text"
+          required
         ></textarea>
         <br />
         <label htmlFor="size">Size: </label>
@@ -105,7 +111,9 @@ export default function FormComponent({
           value={clothesArticle.price}
           onChange={handleOnChange}
           min="0"
-          step="0.5"
+          step="0.01"
+          placeholder="0.00"
+          required
         />
         <label htmlFor="quantity">Quantity: </label>
         <input
@@ -115,9 +123,12 @@ export default function FormComponent({
           value={clothesArticle.quantity}
           onChange={handleOnChange}
           min={0}
+          required
         />
 
-        <button>Submit</button>
+        <button type="submit">
+          {clothesArticle.id === -1 ? "Add" : "Submit edit"}
+        </button>
       </form>
       <p>{responseMessage}</p>
     </div>
