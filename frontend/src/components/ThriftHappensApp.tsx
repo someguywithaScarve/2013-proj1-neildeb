@@ -21,7 +21,7 @@ export default function ThriftHappensApp() {
   const [inventory, setInventory] = useState<ClothingProduct[]>([]);
   const [cart, setCart] = useState<CartItem[]>([]);
   const [clothesArticle, setClothesArticle] = useState<ClothingProduct>({
-    id: 0,
+    id: -1,
     name: "",
     image: "",
     fit: "men",
@@ -38,17 +38,28 @@ export default function ThriftHappensApp() {
   async function getProductsFromDB() {
     try {
       const { data } = await axios.get("http://localhost:3000/data");
-      setInventory(data);
+      console.log("GET request successful. Data from API:");
+      console.log(data);
+
+      setInventory(
+        data.sort((a: ClothingProduct, b: ClothingProduct) => b.id - a.id),
+      );
     } catch (error) {
       console.log(error);
     }
   }
 
+  // useEffect(() => {
+  //   void getProductsFromDB();
+  // }, []);
+
   useEffect(() => {
     async function getProductsFromDB() {
       try {
         const { data } = await axios.get("http://localhost:3000/data");
-        setInventory(data);
+        setInventory(
+          data.sort((a: ClothingProduct, b: ClothingProduct) => b.id - a.id),
+        );
       } catch (error) {
         console.log(error);
       }
@@ -144,12 +155,27 @@ export default function ThriftHappensApp() {
     }));
   }
 
-  function handleOnSubmit(e: SubmitEvent<HTMLFormElement>) {
+  async function handleOnSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
-    if()
+    //condition if the newest article has the id 0, using POST route to create new article (data entry)
+    if (clothesArticle.id === 0) {
+      try {
+        await axios.post("http://localhost:3000/data", {
+          ...clothesArticle,
+          id: parseInt((Math.random() * 10000 + 50).toFixed(0)),
+        });
+        await getProductsFromDB();
+      } catch (error) {
+        console.log(error);
+      }
+    }
     return;
   }
 
+  //troubleshooting method to check if inventory is being read
+  console.log("Inventory state:");
+  console.log(inventory);
+  //read code to run the necessary functions for the site to display/work
   return (
     <div className="ThriftHappens">
       <header>

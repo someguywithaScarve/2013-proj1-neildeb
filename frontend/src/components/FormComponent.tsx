@@ -124,7 +124,7 @@ export default function FormComponent({
           onChange={handleOnChange}
           min={0}
         />
-        <button name="submit">Submit</button>
+        <button>Submit</button>
       </form>
     </div>
   );

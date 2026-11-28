@@ -12,7 +12,7 @@ const { MONGO_URI } = process.env;
 //middleware
 server.use(express.urlencoded({ extended: true }));
 server.use(express.json());
-server.use(cors({ origin: "https://localhost:5173" }));
+server.use(cors());
 
 //initiate connection
 if (!MONGO_URI) {
