@@ -5,12 +5,16 @@ interface ClothingItemCardProps {
   product: ClothingProduct;
   handleChangeQuantity: (productID: number, amount: number) => void;
   handleAddToCart: (cartItem: CartItem) => void;
+  handleOnDelete: (id: number) => void;
+  handleOnEdit: (id: number) => void;
 }
 
 export default function ClothingItemCard({
   product,
   handleChangeQuantity,
   handleAddToCart,
+  handleOnDelete,
+  handleOnEdit,
 }: ClothingItemCardProps) {
   return (
     <div className="ItemCard">
@@ -50,6 +54,10 @@ export default function ClothingItemCard({
             {" "}
             Add To Checkout
           </button>
+          <div>
+            <button onClick={() => handleOnEdit(product.id)}>Edit</button>
+            <button onClick={() => handleOnDelete(product.id)}>Delete</button>
+          </div>
         </>
       )}
     </div>

@@ -162,9 +162,16 @@ export default function ThriftHappensApp() {
     console.log(clothesArticle);
     //condition if the newest article has the id 0, using POST route to create new article (data entry)
     try {
-      await axios
-        .post("http://localhost:3000/data", clothesArticle)
-        .then((response) => setResponseMessage(response.data.message));
+      if (clothesArticle.id !== -1) {
+        await axios.patch(
+          `http://localhost:3000/data/${clothesArticle.id}`,
+          clothesArticle,
+        );
+      } else {
+        await axios
+          .post("http://localhost:3000/data", clothesArticle)
+          .then((response) => setResponseMessage(response.data.message));
+      }
       await getProductsFromDB();
       setClothesArticle({
         id: -1,
@@ -186,6 +193,25 @@ export default function ThriftHappensApp() {
     return;
   }
 
+  async function handleOnDelete(id: number) {
+    try {
+      await axios
+        .delete(`http://localhost:3000/data/${id}`)
+        .then((response) => setResponseMessage(response.data.message))
+        .then(() => getProductsFromDB());
+    } catch (error) {
+      console.log(error);
+    }
+  }
+
+  function handleOnEdit(id: number) {
+    const productToEdit = inventory.find((product) => product.id === id);
+    if (!productToEdit)
+      throw new Error(`Product with ID ${id} cannot be found`);
+
+    setClothesArticle({ ...productToEdit });
+  }
+
   //troubleshooting method to check if inventory is being read
   console.log("Inventory state:");
   console.log(inventory);
@@ -200,6 +226,8 @@ export default function ThriftHappensApp() {
           inventory={inventory}
           handleChangeQuantity={handleChangeQuantity}
           handleAddToCart={handleAddToCart}
+          handleOnDelete={handleOnDelete}
+          handleOnEdit={handleOnEdit}
         />
         <CheckoutContainer
           cart={cart}

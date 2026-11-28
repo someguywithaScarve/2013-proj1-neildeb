@@ -98,25 +98,21 @@ server.patch("/data/:id", async (req, res) => {
       { new: true },
     );
     if (!updatedItem)
-      return res.status(404).json({ message: "Product not found" });
-    res.status(201).json({ message: "Product updated!", updatedItem });
+      return res.status(404).send({ message: "Product not found" });
+    res.status(201).send({ message: "Product updated!", updatedItem });
   } catch (error) {
     console.log(error);
-    res.status(500).json({ message: "Product failed to update" });
+    res.status(500).send({ message: "Product failed to update" });
   }
 });
 //DELETE data api (remove clothing item)
 server.delete("/data/:id", async (req, res) => {
+  const id = Number(req.params.id); //reconverted params from string to int, saved as int data, fitting model schema
   try {
-    const id = Number(req.params.id);
-    const deletedItem = await ClothesItem.findOneAndDelete({
-      id: id,
-    });
-    if (!deletedItem)
-      return res.status(404).json({ message: "Product not found" });
-    res.status(200).json({ message: `Product with ID ${id} deleted!` });
+    await ClothesItem.findOneAndDelete({ id });
+    res.status(201).send({ message: `Product with ID ${id} deleted!` });
   } catch (error) {
     console.log(error);
-    res.status(500).json({ message: "Product failed to be removed" });
+    res.status(500).send({ message: "Product failed to be removed" });
   }
 });
