@@ -44,8 +44,9 @@ server.get("/data", async (req, res) => {
 });
 //POST data api (new clothes)
 server.post("/data", async (req, res) => {
+  console.log("Request Body:");
+  console.log(req.body);
   const {
-    id,
     name,
     image,
     fit,
@@ -57,8 +58,17 @@ server.post("/data", async (req, res) => {
     quantity,
     itemQuantity,
   } = req.body;
+
+  let randomID: number;
+  let existingArticle;
+  do {
+    randomID = parseInt((Math.random() * 10000 + 50).toFixed(0));
+
+    existingArticle = await ClothesItem.findOne({ id: randomID });
+  } while (existingArticle);
+
   const newArticle = new ClothesItem({
-    id,
+    id: randomID,
     name,
     image,
     fit,
@@ -71,13 +81,11 @@ server.post("/data", async (req, res) => {
     itemQuantity,
   });
   try {
-    // const highestProduct = await ClothesItem.findOne().sort({ id: -1 });
-    // const nextId = highestProduct ? highestProduct.id + 1 : 0;
     await newArticle.save();
     res.status(201).send({ message: `Product created! ${newArticle.name}` });
   } catch (error) {
     console.log(error);
-    res.status(400).send({ message: "Invalid data" });
+    res.status(400).send({ message: "Invalid data", error });
   }
 });
 //PATCH data api (alter existing clothes)

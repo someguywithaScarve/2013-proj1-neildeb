@@ -38,15 +38,6 @@ export default function FormComponent({
           onChange={handleOnChange}
         />
         <br />
-        <label htmlFor="name">Fit: </label>
-        <input
-          type="text"
-          name="fit"
-          id="fit"
-          value={clothesArticle.fit}
-          onChange={handleOnChange}
-        />
-        <br />
         <label htmlFor="category">Fit + Category: </label>
         <select
           name="fit"
@@ -124,6 +115,7 @@ export default function FormComponent({
           onChange={handleOnChange}
           min={0}
         />
+
         <button>Submit</button>
       </form>
     </div>

@@ -157,17 +157,27 @@ export default function ThriftHappensApp() {
 
   async function handleOnSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
+    console.log(clothesArticle);
     //condition if the newest article has the id 0, using POST route to create new article (data entry)
-    if (clothesArticle.id === 0) {
-      try {
-        await axios.post("http://localhost:3000/data", {
-          ...clothesArticle,
-          id: parseInt((Math.random() * 10000 + 50).toFixed(0)),
-        });
-        await getProductsFromDB();
-      } catch (error) {
-        console.log(error);
-      }
+    try {
+      await axios.post("http://localhost:3000/data", clothesArticle);
+      await getProductsFromDB();
+      setClothesArticle({
+        id: -1,
+        name: "",
+        image: "",
+        fit: "men",
+        category: "hoodie",
+        size: "M",
+        color: "",
+        description: "",
+        price: 0,
+        quantity: 0,
+        itemQuantity: 0,
+      });
+    } catch (error) {
+      console.log("POST ERROR");
+      console.log(error);
     }
     return;
   }
