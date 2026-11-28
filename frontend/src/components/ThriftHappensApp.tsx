@@ -11,6 +11,7 @@ import FormComponent from "./FormComponent";
 
 export interface FormComponentProps {
   clothesArticle: ClothingProduct;
+  responseMessage: string;
   handleOnSubmit: (e: SubmitEvent<HTMLFormElement>) => void;
   handleOnChange: (
     e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>,
@@ -20,6 +21,7 @@ export interface FormComponentProps {
 export default function ThriftHappensApp() {
   const [inventory, setInventory] = useState<ClothingProduct[]>([]);
   const [cart, setCart] = useState<CartItem[]>([]);
+  const [responseMessage, setResponseMessage] = useState<string>("");
   const [clothesArticle, setClothesArticle] = useState<ClothingProduct>({
     id: -1,
     name: "",
@@ -160,7 +162,9 @@ export default function ThriftHappensApp() {
     console.log(clothesArticle);
     //condition if the newest article has the id 0, using POST route to create new article (data entry)
     try {
-      await axios.post("http://localhost:3000/data", clothesArticle);
+      await axios
+        .post("http://localhost:3000/data", clothesArticle)
+        .then((response) => setResponseMessage(response.data.message));
       await getProductsFromDB();
       setClothesArticle({
         id: -1,
@@ -204,6 +208,7 @@ export default function ThriftHappensApp() {
         />
         <FormComponent
           clothesArticle={clothesArticle}
+          responseMessage={responseMessage}
           handleOnSubmit={handleOnSubmit}
           handleOnChange={handleOnChange}
         />
