@@ -12,7 +12,9 @@ import FormComponent from "./FormComponent";
 export interface FormComponentProps {
   clothesArticle: ClothingProduct;
   handleOnSubmit: (e: SubmitEvent<HTMLFormElement>) => void;
-  handleOnChange: (e: ChangeEvent<HTMLInputElement>) => void;
+  handleOnChange: (
+    e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>,
+  ) => void;
 }
 
 export default function ThriftHappensApp() {
@@ -144,6 +146,7 @@ export default function ThriftHappensApp() {
 
   function handleOnSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
+    if()
     return;
   }
 
