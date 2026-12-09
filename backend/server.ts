@@ -2,13 +2,18 @@
 import express, { type Express } from "express";
 import mongoose from "mongoose";
 import cors from "cors";
+import bcrypt from "bcrypt";
+import jwt from "jsonwebtoken";
 import "dotenv/config";
+
 //model data
 import ClothesItem from "./models/clothesItem";
+import User from "./models/user";
 //constants
 const server: Express = express();
 const port: number = 3000;
 const { MONGO_URI } = process.env;
+const { JWT_SECRET } = process.env;
 //middleware
 server.use(express.urlencoded({ extended: true }));
 server.use(express.json());
@@ -124,4 +129,45 @@ server.delete("/data/:id", async (req, res) => {
     console.log(error);
     res.status(400).send({ message: "Product failed to be removed" });
   }
+});
+
+//POST /register, registers new users
+
+server.post("/register", async (req, res) => {
+    const {username, password} = req.body;
+    try {
+        const hashedPassword = await bcrypt.hash(password, 10);
+        const newUser = new User({username, password: hashedPassword});
+        res.status(200).send({message: `User ${username} is created`})
+    } catch (error) {
+        if (error instanceof mongoose.mongo.MongoServerError 
+            && error.code === 11000) {
+            return res.status(409).send({message: "Username already exists"});
+        }
+    }
+})
+
+//POST /login, authenticate an existing user by comparing input data to database (username, then password)
+
+server.post("/login", async (req, res) => {
+    const {username, password} = req.body;
+    try {
+        //first check, legit username
+        const loginUser = await User.findOne({username});
+        if (!loginUser)
+            return res.status(400).send({message: "Incorrect username or password"});
+        //second check, legit password connected to username
+        const matchPassword = await bcrypt.compare(password, loginUser.password);
+        if (!matchPassword)
+            return res.status(400).send({message: "Incorrect username or password"});
+        //on success, user data is authenticated by script, creates new jwt token to confirm this
+        const jwtToken = jwt.sign({id: loginUser._id, username}, 
+            JWT_SECRET, 
+            {expiresIn: "1h",}
+        );
+        return res.status(200).send({message: "User is authenticated, logging in...", token: jwtToken})
+    } catch (error) {
+        console.log(error);
+        res.status(500).send(error);
+    }
 });
