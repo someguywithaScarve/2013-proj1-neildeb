@@ -8,6 +8,7 @@ import ClothingItemsContainer from "./ClothingItemsContainer";
 import CheckoutContainer from "./CheckoutContainer";
 import NavBar from "./NavBar";
 import FormComponent from "./FormComponent";
+import getAuthHeaders from "../utils/getAuthHeaders"
 
 export interface FormComponentProps {
   clothesArticle: ClothingProduct;
@@ -166,12 +167,12 @@ export default function ThriftHappensApp() {
         await axios
           .patch(
             `http://localhost:3000/data/${clothesArticle.id}`,
-            clothesArticle,
+            clothesArticle, getAuthHeaders()
           )
           .then((response) => setResponseMessage(response.data.message));
       } else {
         await axios
-          .post("http://localhost:3000/data", clothesArticle)
+          .post("http://localhost:3000/data", clothesArticle, getAuthHeaders())
           .then((response) => setResponseMessage(response.data.message));
       }
       await getProductsFromDB();
@@ -203,7 +204,7 @@ export default function ThriftHappensApp() {
     }
     try {
       await axios
-        .delete(`http://localhost:3000/data/${id}`)
+        .delete(`http://localhost:3000/data/${id}`, getAuthHeaders())
         .then((response) => setResponseMessage(response.data.message))
         .then(() => getProductsFromDB());
     } catch (error) {

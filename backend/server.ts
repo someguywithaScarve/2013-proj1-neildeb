@@ -6,14 +6,19 @@ import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import "dotenv/config";
 
+import { authenticateUser, requireAdmin } from "./middleware/authMiddleware";
+
 //model data
 import ClothesItem from "./models/clothesItem";
 import User from "./models/user";
 //constants
 const server: Express = express();
 const port: number = 3000;
-const { MONGO_URI } = process.env;
-const { JWT_SECRET } = process.env;
+const { MONGO_URI, JWT_SECRET } = process.env;
+if (!MONGO_URI || !JWT_SECRET) {
+  throw new Error("Missing MONGO_URI or JWT_SECRET")
+}
+
 //middleware
 server.use(express.urlencoded({ extended: true }));
 server.use(express.json());
@@ -48,7 +53,7 @@ server.get("/data", async (req, res) => {
   }
 });
 //POST data api (new clothes)
-server.post("/data", async (req, res) => {
+server.post("/data", authenticateUser, requireAdmin, async (req, res) => {
   // console.log("Request Body:");
   // console.log(req.body);
   try {
@@ -95,7 +100,7 @@ server.post("/data", async (req, res) => {
   }
 });
 //PATCH data api (alter existing clothes)
-server.patch("/data/:id", async (req, res) => {
+server.patch("/data/:id", authenticateUser, requireAdmin, async (req, res) => {
   const id = Number(req.params.id);
   if (Number.isNaN(id)) {
     return res.status(400).send({ message: "Invalid product ID" });
@@ -115,7 +120,7 @@ server.patch("/data/:id", async (req, res) => {
   }
 });
 //DELETE data api (remove clothing item)
-server.delete("/data/:id", async (req, res) => {
+server.delete("/data/:id", authenticateUser, requireAdmin, async (req, res) => {
   const id = Number(req.params.id); //reconverted params from string to int, saved as int data, fitting model schema
   if (Number.isNaN(id)) {
     return res.status(400).send({ message: "Invalid product ID" });
@@ -131,13 +136,19 @@ server.delete("/data/:id", async (req, res) => {
   }
 });
 
-//POST /register, registers new users
+//POST /register, registers new users to database
 
 server.post("/register", async (req, res) => {
     const {username, password} = req.body;
     try {
         const hashedPassword = await bcrypt.hash(password, 10);
-        const newUser = new User({username, password: hashedPassword});
+        const newUser = new User({
+          username, 
+          password: hashedPassword,
+          role: "customer"
+        });
+        await newUser.save();
+
         res.status(200).send({message: `User ${username} is created`})
     } catch (error) {
         if (error instanceof mongoose.mongo.MongoServerError 
@@ -161,9 +172,12 @@ server.post("/login", async (req, res) => {
         if (!matchPassword)
             return res.status(400).send({message: "Incorrect username or password"});
         //on success, user data is authenticated by script, creates new jwt token to confirm this
-        const jwtToken = jwt.sign({id: loginUser._id, username}, 
-            JWT_SECRET, 
-            {expiresIn: "1h",}
+        const jwtToken = jwt.sign({
+          id: loginUser._id, 
+          username,
+          role: loginUser.role
+        }, 
+            JWT_SECRET, { expiresIn: "1h" }
         );
         return res.status(200).send({message: "User is authenticated, logging in...", token: jwtToken})
     } catch (error) {
