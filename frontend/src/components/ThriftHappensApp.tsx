@@ -10,14 +10,14 @@ import NavBar from "./NavBar";
 import FormComponent from "./FormComponent";
 import getAuthHeaders from "../utils/getAuthHeaders"
 
-export interface FormComponentProps {
-  clothesArticle: ClothingProduct;
-  responseMessage: string;
-  handleOnSubmit: (e: SubmitEvent<HTMLFormElement>) => void;
-  handleOnChange: (
-    e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>,
-  ) => void;
-}
+// export interface FormComponentProps {
+//   clothesArticle: ClothingProduct;
+//   responseMessage: string;
+//   handleOnSubmit: (e: SubmitEvent<HTMLFormElement>) => void;
+//   handleOnChange: (
+//     e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>,
+//   ) => void;
+// }
 
 export default function ThriftHappensApp() {
   const [inventory, setInventory] = useState<ClothingProduct[]>([]);

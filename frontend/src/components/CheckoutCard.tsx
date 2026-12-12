@@ -1,9 +1,9 @@
 import type { CartItem } from "../types/CartItem";
 
-interface CheckoutCardProps {
-  cartItem: CartItem;
-  handleRemoveFromCart: (productID: number) => void;
-}
+// interface CheckoutCardProps {
+//   cartItem: CartItem;
+//   handleRemoveFromCart: (productID: number) => void;
+// }
 
 export default function CheckoutCard({
   cartItem,

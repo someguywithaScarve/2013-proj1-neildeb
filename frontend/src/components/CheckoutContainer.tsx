@@ -1,11 +1,12 @@
-import type { CartItem } from "../types/CartItem";
+import type { CartItem } from "../types/appTypes";
 import CheckoutCard from "./CheckoutCard";
+import type { CheckoutContainerProps }  from "../types/appTypes";
 
-interface CheckoutContainerProps {
-  cart: CartItem[];
-  handleRemoveFromCart: (productID: number) => void;
-  handleEmptyCheckout: () => void;
-}
+// interface CheckoutContainerProps {
+//   cart: CartItem[];
+//   handleRemoveFromCart: (productID: number) => void;
+//   handleEmptyCheckout: () => void;
+// }
 
 export default function CheckoutContainer({
   cart,

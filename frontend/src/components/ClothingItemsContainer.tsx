@@ -1,17 +1,18 @@
 import type { ClothingProduct } from "../data/data";
-import type { CartItem } from "../types/CartItem";
+import type { ClothingItemContainerProps, CartItem } from "../types/appTypes";
 import ClothingItemCard from "./ClothingItemCard";
 
-interface ClothingItemsContainerProps {
-  inventory: ClothingProduct[];
-  handleChangeQuantity: (productID: number, amount: number) => void;
-  handleAddToCart: (cartItem: CartItem) => void;
-  handleOnDelete: (id: number) => void;
-  handleOnEdit: (id: number) => void;
-}
+// interface ClothingItemsContainerProps {
+//   inventory: ClothingProduct[];
+//   handleChangeQuantity: (productID: number, amount: number) => void;
+//   handleAddToCart: (cartItem: CartItem) => void;
+//   handleOnDelete: (id: number) => void;
+//   handleOnEdit: (id: number) => void;
+// }
 
 export default function ClothingItemsContainer({
   inventory,
+  mode,
   handleChangeQuantity,
   handleAddToCart,
   handleOnDelete,

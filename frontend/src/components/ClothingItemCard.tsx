@@ -1,15 +1,17 @@
 import type { ClothingProduct } from "../data/data";
 import type { CartItem } from "../types/CartItem";
+import type { CardMode } from "../types/authTypes";
+import type { ClothingItemCardProps} from "../types/appTypes"
 
-interface ClothingItemCardProps {
-  product: ClothingProduct;
-  handleChangeQuantity: (productID: number, amount: number) => void;
-  handleAddToCart: (cartItem: CartItem) => void;
-  handleOnDelete: (id: number) => void;
-  handleOnEdit: (id: number) => void;
-}
+// interface ClothingItemCardProps {
+//   product: ClothingProduct;
+//   handleChangeQuantity: (productID: number, amount: number) => void;
+//   handleAddToCart: (cartItem: CartItem) => void;
+//   handleOnDelete: (id: number) => void;
+//   handleOnEdit: (id: number) => void;
+// }
 
-export default function ClothingItemCard({
+export default function ClothingItemCard({  
   product,
   handleChangeQuantity,
   handleAddToCart,

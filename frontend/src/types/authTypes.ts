@@ -1,5 +1,6 @@
 import type { JwtPayload } from "jwt-decode";
 import type { ChangeEvent } from "react";
+import type { CartItem } from "./appTypes";
 
 export interface AuthFormData {
   username: string;
@@ -25,11 +26,18 @@ export interface FormComponentProps extends useAuthFormReturn {
     currentPage: string;
     nextPage: AuthMode;
 }
+export interface CheckoutContainerProps {
+  cart: CartItem[];
+  handleRemoveFromCart: (productID: number) => void;
+  handleEmptyCheckout: () => void;
+}
 
 export type UserRole = "admin" | "customer";
+
 export interface AuthToken extends JwtPayload {
     id: string;
     username: string;
     role: UserRole;
 }
 
+export type CardMode = "public" | "admin" | "customer";

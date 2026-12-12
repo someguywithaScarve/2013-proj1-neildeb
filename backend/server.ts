@@ -11,9 +11,11 @@ import { authenticateUser, requireAdmin } from "./middleware/authMiddleware";
 //model data
 import ClothesItem from "./models/clothesItem";
 import User from "./models/user";
+
 //constants
 const server: Express = express();
 const port: number = 3000;
+
 const { MONGO_URI, JWT_SECRET } = process.env;
 if (!MONGO_URI || !JWT_SECRET) {
   throw new Error("Missing MONGO_URI or JWT_SECRET")
@@ -25,9 +27,6 @@ server.use(express.json());
 server.use(cors());
 
 //initiate connection
-if (!MONGO_URI) {
-  throw new Error("Mongo URI is not found in .env");
-}
 mongoose
   .connect(MONGO_URI)
   .then(() =>
@@ -52,7 +51,7 @@ server.get("/data", async (req, res) => {
     res.status(500).send({ message: "Product list could not be retrieved" });
   }
 });
-//POST data api (new clothes)
+//POST data api (new clothes) WITH NEW MIDDLEWARE
 server.post("/data", authenticateUser, requireAdmin, async (req, res) => {
   // console.log("Request Body:");
   // console.log(req.body);
@@ -99,7 +98,7 @@ server.post("/data", authenticateUser, requireAdmin, async (req, res) => {
     res.status(400).send({ message: "Invalid data", error });
   }
 });
-//PATCH data api (alter existing clothes)
+//PATCH data api (alter existing clothes) WITH NEW MIDDLEWARE
 server.patch("/data/:id", authenticateUser, requireAdmin, async (req, res) => {
   const id = Number(req.params.id);
   if (Number.isNaN(id)) {
@@ -119,7 +118,7 @@ server.patch("/data/:id", authenticateUser, requireAdmin, async (req, res) => {
     res.status(500).send({ message: "Product failed to update" });
   }
 });
-//DELETE data api (remove clothing item)
+//DELETE data api (remove clothing item) WITH NEW MIDDLEWARE
 server.delete("/data/:id", authenticateUser, requireAdmin, async (req, res) => {
   const id = Number(req.params.id); //reconverted params from string to int, saved as int data, fitting model schema
   if (Number.isNaN(id)) {
@@ -137,7 +136,6 @@ server.delete("/data/:id", authenticateUser, requireAdmin, async (req, res) => {
 });
 
 //POST /register, registers new users to database
-
 server.post("/register", async (req, res) => {
     const {username, password} = req.body;
     try {
@@ -159,7 +157,6 @@ server.post("/register", async (req, res) => {
 })
 
 //POST /login, authenticate an existing user by comparing input data to database (username, then password)
-
 server.post("/login", async (req, res) => {
     const {username, password} = req.body;
     try {
