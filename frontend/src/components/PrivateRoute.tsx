@@ -8,11 +8,7 @@ interface PrivateRouteProps {
 
 export default function PrivateRoute({ requiredRole }: PrivateRouteProps) {
     const { isAuthenticated, currentUser } = useAuth();
-    if(!isAuthenticated) {
-        return <Navigate to="/login" replace    />
-    }
-    if(currentUser?.role !== requiredRole) {
-        return <Navigate to="/unauthorized" replace />
-    }
+    if(!isAuthenticated) { return <Navigate to="/login" replace /> }
+    if(currentUser?.role !== requiredRole) { return <Navigate to="/unauthorized" replace /> }
     return <Outlet />
 }

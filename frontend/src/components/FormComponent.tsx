@@ -1,5 +1,5 @@
 //import of data types for clothing in data file
-import type { FormComponentProps } from "../types/authTypes";
+import type { FormComponentProps } from "../types/appTypes";
 import type { Fit, ClothingCategory, ClothingSize } from "../data/data";
 
 const fit: Fit[] = ["men", "women", "kids"];

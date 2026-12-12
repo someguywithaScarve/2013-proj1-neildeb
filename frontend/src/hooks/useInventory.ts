@@ -1,7 +1,13 @@
-import { useState, type ChangeEvent, trype } from "react";
-import  useProducts  from "./useProducts";
-import { ClothingProduct } from "../data/data";
+// node packages
+import { useState, useEffect, type ChangeEvent, type SubmitEvent} from "react";
 import axios from "axios";
+
+//src imports
+import  useProducts  from "./useProducts";
+import getAuthHeaders from "../utils/getAuthHeaders";
+import type { ClothingProduct } from "../data/data";
+
+const { products, getProductsFromDB } = useProducts();
 
 export default function useInventory() {
     const {inventory, getProductsFromDB } = useProducts();

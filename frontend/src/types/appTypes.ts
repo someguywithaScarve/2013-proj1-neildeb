@@ -1,6 +1,10 @@
 import type { ChangeEvent, SubmitEvent } from "react";
 import type { ClothingProduct } from "../data/data";
-import type { CartItem } from "./CartItem";
+
+export interface CartItem {
+    product: ClothingProduct;
+    checkoutQuantity: number;
+}
 
 export interface ClothingItemCardProps {
   product: ClothingProduct;
@@ -35,7 +39,3 @@ export interface FormComponentProps {
   ) => void;
 }
 
-export interface CartItem {
-    product: ClothingProduct;
-    checkoutQuantity: number;
-}

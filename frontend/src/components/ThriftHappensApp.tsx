@@ -1,8 +1,9 @@
 import { useState, useEffect, type ChangeEvent, type SubmitEvent } from "react";
 import axios from "axios";
+
 // data types
 import type { ClothingProduct } from "../data/data";
-import type { CartItem } from "../types/CartItem";
+
 // components
 import ClothingItemsContainer from "./ClothingItemsContainer";
 import CheckoutContainer from "./CheckoutContainer";
@@ -38,37 +39,33 @@ export default function ThriftHappensApp() {
   });
 
   //method to pull store data from MongoDB, which takes data from previous data.json file
-  async function getProductsFromDB() {
-    try {
-      const { data } = await axios.get("http://localhost:3000/data");
-      console.log("GET request successful. Data from API:");
-      console.log(data);
+  // async function getProductsFromDB() {
+  //   try {
+  //     const { data } = await axios.get("http://localhost:3000/data");
+  //     console.log("GET request successful. Data from API:");
+  //     console.log(data);
 
-      setInventory(
-        data.sort((a: ClothingProduct, b: ClothingProduct) => b.id - a.id),
-      );
-    } catch (error) {
-      console.log(error);
-    }
-  }
+  //     setInventory(
+  //       data.sort((a: ClothingProduct, b: ClothingProduct) => b.id - a.id),
+  //     );
+  //   } catch (error) {
+  //     console.log(error);
+  //   }
+  // }
 
   // useEffect(() => {
-  //   void getProductsFromDB();
+  //   async function getProductsFromDB() {
+  //     try {
+  //       const { data } = await axios.get("http://localhost:3000/data");
+  //       setInventory(
+  //         data.sort((a: ClothingProduct, b: ClothingProduct) => b.id - a.id),
+  //       );
+  //     } catch (error) {
+  //       console.log(error);
+  //     }
+  //   }
+  //   getProductsFromDB();
   // }, []);
-
-  useEffect(() => {
-    async function getProductsFromDB() {
-      try {
-        const { data } = await axios.get("http://localhost:3000/data");
-        setInventory(
-          data.sort((a: ClothingProduct, b: ClothingProduct) => b.id - a.id),
-        );
-      } catch (error) {
-        console.log(error);
-      }
-    }
-    getProductsFromDB();
-  }, []);
 
   function handleChangeQuantity(productID: number, amount: number) {
     setInventory((prevInventory) =>

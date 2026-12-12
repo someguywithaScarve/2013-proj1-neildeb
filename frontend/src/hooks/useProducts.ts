@@ -16,10 +16,7 @@ export default function useProducts() {
         }
     }
 
-    // useEffect(() => {
-    //   void getProductsFromDB();
-    // }, []);
-
+    //duplicated retrieval of data; only workaround with current frontend
     useEffect(() => {
         async function getProductsFromDB() {
         try {
