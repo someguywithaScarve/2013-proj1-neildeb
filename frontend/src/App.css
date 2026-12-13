@@ -112,6 +112,34 @@ header img {
   color: var(--text);
   font-weight: bold;
 }
+/*    User info/AUTH pages    */
+.AuthPage {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg);
+}
+
+.AuthPage main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+.AuthContainer {
+    width: 100%;
+    max-width: 440px;
+    padding: 2rem;
+
+    background-color: #ffffff;
+    border: 1px solid #ccd7ce;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
 /*   Home page   */
 .HomePage {
   min-height: 100vh;
