@@ -34,13 +34,12 @@ export default function useCart(products: ClothingProduct[]) {
   }
   // add to cart
   function handleAddToCart(cartItem: CartItem) {
-      if (cartItem.checkoutQuantity <= 0) return;
-
       const product = inventory.find(
           (item) => item.id === cartItem.product.id,
         );
       if (!product) return;
-      if (cartItem.checkoutQuantity > product.quantity) return;
+      if (cartItem.checkoutQuantity <= 0 || cartItem.checkoutQuantity > product.quantity) return;
+      
       setCart((prevCart) => {
         const existingItem = prevCart.find((item) =>
         item.product.id === cartItem.product.id

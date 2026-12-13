@@ -1,14 +1,5 @@
-import type { ClothingProduct } from "../data/data";
-import type { ClothingItemContainerProps, CartItem } from "../types/appTypes";
+import type { ClothingItemsContainerProps } from "../types/appTypes";
 import ClothingItemCard from "./ClothingItemCard";
-
-// interface ClothingItemsContainerProps {
-//   inventory: ClothingProduct[];
-//   handleChangeQuantity: (productID: number, amount: number) => void;
-//   handleAddToCart: (cartItem: CartItem) => void;
-//   handleOnDelete: (id: number) => void;
-//   handleOnEdit: (id: number) => void;
-// }
 
 export default function ClothingItemsContainer({
   inventory,
@@ -21,11 +12,15 @@ export default function ClothingItemsContainer({
   return (
     <div className="ItemContainer">
       <h2>Clothing in stock</h2>
+
       <div className="ItemGrid">
         {inventory.map((product) => (
-          <ClothingItemCard
+          <ClothingItemCard 
+          // lack of itemQuantity default is due to process already handled in useCart hook 
+          // with a temp inventory adjusting what numbers are pulled from useInventory hook
             key={product.id}
             product={product}
+            mode={mode}
             handleChangeQuantity={handleChangeQuantity}
             handleAddToCart={handleAddToCart}
             handleOnDelete={handleOnDelete}

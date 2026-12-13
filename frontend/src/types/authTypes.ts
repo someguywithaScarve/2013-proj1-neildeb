@@ -8,6 +8,7 @@ export interface AuthFormData {
 }
 
 export type AuthMode = "login" | "register";
+export type UserRole = "admin" | "customer";
 
 export interface AuthResponse {
   message: string;
@@ -32,12 +33,8 @@ export interface CheckoutContainerProps {
   handleEmptyCheckout: () => void;
 }
 
-export type UserRole = "admin" | "customer";
-
 export interface AuthToken extends JwtPayload {
     id: string;
     username: string;
     role: UserRole;
 }
-
-export type CardMode = "public" | "admin" | "customer";
