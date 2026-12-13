@@ -44,7 +44,7 @@ export default function useAuthForm(mode: AuthMode): useAuthFormReturn{
                     if(user.role === "admin") {
                         navigate("/admin");
                     } else {
-                        navigate("/customer");
+                        navigate("/shop");
                     }
                 } else { 
                     setPostResponse("Authentication Token not found");

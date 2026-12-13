@@ -2,7 +2,13 @@
 .ThriftHappens {
   min-height: 100vh;
 }
-
+.MainAppBody {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(300px, 1fr);
+    gap: 1.5rem;
+    width: 100%;
+    align-items: start;
+}
 /* ---------- NEW CSS ---------- */
 
 * {
@@ -44,20 +50,21 @@ textarea:focus-visible {
 /*  main page structure CSS */
 main {
   display: flex;
+  flex-direction: column;
   gap: 1.5rem;
   padding: 1.5rem;
-  align-items: flex-start;
+  align-items: stretch;
+  width: 100%
 }
 header {
   position: sticky;
   top: 0;
   z-index: 20;
-
   background-color: #ffffff;
   padding: 0.65rem 1rem;
   border-bottom: 1px solid #cbd6cd;
   box-shadow: 0 2px 8px rgb(0 0 0 / 12%);
-  text-align: centerrgb(255, 255, 255);
+  text-align: center;
 }
 
 /*  page header & navbar  */
@@ -67,14 +74,19 @@ header img {
 }
 
 .NavBar {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 20px;
-
+  justify-content: space-between;
+  gap: 1.25rem;
   width: 100%;
   max-width: 1920px;
   margin: 0 auto;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #245735;
 }
 .NavLogo img {
   display: block;
@@ -86,6 +98,7 @@ header img {
   margin: 0;
   color: var(--text-h);
   text-align: center;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
   font-size: clamp(1.5rem, 3vw, 2.25rem);
 }
 .CartCounter {
@@ -99,6 +112,7 @@ header img {
 
 /*  ClothingItemContainer style & fit */
 .ItemContainer {
+  min-width: 0;
   margin-bottom: 1rem;
   color: var(--text);
 }
@@ -155,20 +169,16 @@ header img {
   padding: 0 0.5rem;
 }
 
+/*   Cart/Checkout  */
 .CheckoutContainer {
-  flex: 1;
-  min-width: 320px;
-
+  min-width: 0;
   background-color: white;
   border-radius: 10px;
   padding: 1rem;
-
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-
   position: sticky;
-  top: 1rem;
-
-  height: calc(100vh - 2rem);
+  top: 110px;
+  max-height: calc(100vh - 130px);
   overflow-y: auto;
 }
 
@@ -176,7 +186,7 @@ header img {
   margin-bottom: 1rem;
 }
 
-.CheckoutContainer h3 {
+.CheckoutContainer > h3 {
   margin-top: 1rem;
   padding-top: 1rem;
 
@@ -185,35 +195,47 @@ header img {
 
 .CheckoutCard {
   display: flex;
-  flex-direction: column;
-
-  gap: 0.4rem;
-
-  padding: 1rem;
+  grid-template-columns: 85px minmax(0, 1fr); 
+  gap: 0.75rem;
+  align-items: start;
+  padding: 0.75rem;
   margin-bottom: 1rem;
-
   border: 1px solid #dddddd;
   border-radius: 8px;
+  background-color: #dddddd;
 }
 
 .CheckoutItemImg {
-  width: 100%;
-  height: 150px;
-
+  width: 85px;
+  height: 100px;
   object-fit: cover;
-
   border-radius: 6px;
 }
 
-.CheckoutCard button {
-  background-color: #c0392b;
-  color: white;
+.CheckoutItemDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+.CheckoutItemDetails h3 {
+  font-size: 1rem;
+  margin: 0;
+}
+.CheckoutItemDetails p {
+  font-size: 0.85rem;
+  margin: 0;
+}
+.CheckoutItemDetails button {
+    align-self: flex-start;
+    margin-top: 0.4rem;
+    background-color: #c0392b;
+    color: white;
 }
 
 .CheckoutContainer > button {
   width: 100%;
   margin-top: 1rem;
-
   background-color: #555555;
   color: white;
 }
@@ -291,4 +313,15 @@ header img {
   margin: 0.75rem 0 0;
   color: var(--text);
   font-weight: 1000;
+}
+
+@media (max-width: 900px) {
+    .MainAppBody {
+        grid-template-columns: 1fr;
+    }
+
+    .CheckoutContainer {
+        position: static;
+        max-height: none;
+    }
 }

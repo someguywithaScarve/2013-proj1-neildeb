@@ -5,7 +5,7 @@ import type { AuthToken } from "../types/authTypes";
 
 export default function useAuth() {
     const navigate = useNavigate();
-    const token = Cookies.get("jwt-authetication");
+    const token = Cookies.get("jwt-authentication");
     const getCurrentUser = (): AuthToken | null => {
         if (!token) {
              return null;
