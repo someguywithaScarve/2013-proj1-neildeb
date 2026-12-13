@@ -2,12 +2,12 @@
 
 # Backend Startup
 
-cd "./backend"
-npm init -y
-npm run dev
+# cd "./backend" 
+# npm init -y
+# npm run dev
 
 # Frontend Startup
 
-cd "./frontend"
-npm init -y
-npm run dev
+# cd "./frontend"
+# npm init -y
+# npm run dev

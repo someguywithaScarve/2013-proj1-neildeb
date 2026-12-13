@@ -1,3 +1,11 @@
+import NavBar from "./NavBar";
+
 export default function HomePage() {
-    return <h1>Under construction</h1>;
+    return (
+        <div>
+            <header>
+                <NavBar />
+            </header>
+        </div>
+    )
 }

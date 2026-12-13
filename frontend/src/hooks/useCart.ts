@@ -11,13 +11,13 @@ export default function useCart(products: ClothingProduct[]) {
   const [previousProducts, setPreviousProducts] = useState(products);
 
   if (products !== previousProducts) {
-      setPreviousProducts(products);
-      
+      setPreviousProducts(products); 
       setInventory(products.map((product) => ({
         ...product,
         itemQuantity: 0,
-      }))
-    );
+        }))
+      );
+      setCart([]);
   }
   // local, to adjust selected quantity of product OUTSIDE from declared const
   function handleChangeQuantity(productID: number, amount: number) {
@@ -85,6 +85,7 @@ export default function useCart(products: ClothingProduct[]) {
         return {
           ...product,
           quantity: product.quantity + cartItemToRemove.checkoutQuantity,
+          itemQuantity: 0,
         };
       }),
     );
