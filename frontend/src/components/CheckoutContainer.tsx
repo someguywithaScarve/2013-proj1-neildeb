@@ -1,15 +1,9 @@
-import type { CartItem } from "../types/appTypes";
 import CheckoutCard from "./CheckoutCard";
-import type { CheckoutContainerProps }  from "../types/appTypes";
-
-// interface CheckoutContainerProps {
-//   cart: CartItem[];
-//   handleRemoveFromCart: (productID: number) => void;
-//   handleEmptyCheckout: () => void;
-// }
+import type { CheckoutContainerProps } from "../types/appTypes";
 
 export default function CheckoutContainer({
   cart,
+  checkoutTotal,
   handleRemoveFromCart,
   handleEmptyCheckout,
 }: CheckoutContainerProps) {
@@ -27,17 +21,10 @@ export default function CheckoutContainer({
               handleRemoveFromCart={handleRemoveFromCart}
             />
           ))}
-          <h3>
-            Total :$
-            {cart
-              .reduce(
-                (total, item) =>
-                  total + item.product.price * item.checkoutQuantity,
-                0,
-              )
-              .toFixed(2)}
-          </h3>
-          <button onClick={handleEmptyCheckout}>Empty checkout</button>
+          <h3>Total :${checkoutTotal.toFixed(2)}</h3>
+          <button type="button" onClick={handleEmptyCheckout}>
+            Empty checkout
+          </button>
         </>
       )}
     </section>

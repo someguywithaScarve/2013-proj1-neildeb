@@ -32,6 +32,7 @@ export interface CheckoutCardProps {
 }
 export interface CheckoutContainerProps {
   cart: CartItem[];
+  checkoutTotal: number;
   handleRemoveFromCart: (productID: number) => void;
   handleEmptyCheckout: () => void;
 }
